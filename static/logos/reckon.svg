@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Reckon logo (dark)">
+  <rect width="1024" height="1024" rx="229" ry="229" fill="#1C2230"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M175 245C175 203 200 183 237 183H370C470 183 542 245 542 335C542 395 510 437 472 457L527 551C535 565 540 575 540 590C540 620 518 642 485 642C455 642 435 630 420 603L356 477H290V582C290 622 265 642 232 642C195 642 175 618 175 582ZM290 270V398H355C395 398 425 372 425 334C425 295 395 270 355 270Z"/>
+  <rect x="605" y="312" width="250" height="70" rx="35" fill="#FF9A35"/>
+  <rect x="605" y="436" width="250" height="70" rx="35" fill="#FF9A35"/>
+  <circle cx="304" cy="812" r="32" fill="#FF9A35"/>
+  <circle cx="408" cy="812" r="32" fill="#B266E6"/>
+  <circle cx="512" cy="812" r="32" fill="#4DCE82"/>
+  <circle cx="616" cy="812" r="32" fill="#40C0D8"/>
+  <circle cx="720" cy="812" r="32" fill="#F2599A"/>
+</svg>

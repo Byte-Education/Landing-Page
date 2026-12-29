@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byte Education landing page</title>
+<meta name="claude:search" content="Mockup of a landing page for Byte Education, an EdTech group. It introduces the organization, links to its products (Course Studio, Coded Notes, Reckon, Textbook Editor) and a Python textbook called Learning through Projects. Cool paper background with a row of eight lit bits as the hero graphic. Also called a homepage or product hub.">
+<link rel="icon" href="assets/byte-education.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: a byte is eight bits. Hero shows eight cells, five lit (four products + the book), each linking to its card below. */
+  :root {
+    --bg: #eaf3f6;
+    --card: #ffffff;
+    --ink: #08233f;
+    --muted: #4a6178;
+    --line: #c9dce4;
+    --accent: #0a54a8;
+    --accent-ink: #ffffff;
+    --bit: #f5a02e;
+    --bit-ink: #2b1700;
+    --teal: #36b5b9;
+    --band: #06264d;
+    --band-ink: #e9edf8;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #061a30; --card: #0c2a49; --ink: #e6f1f7; --muted: #93acc0; --line: #1d4163;
+      --accent: #5fc9cc; --accent-ink: #04203a; --bit: #f5a02e; --bit-ink: #2b1700;
+      --band: #041428; --band-ink: #e6f1f7; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #061a30; --card: #0c2a49; --ink: #e6f1f7; --muted: #93acc0; --line: #1d4163;
+    --accent: #5fc9cc; --accent-ink: #04203a; --bit: #f5a02e; --bit-ink: #2b1700;
+    --band: #041428; --band-ink: #e6f1f7; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+  .mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em; }
+
+  /* nav */
+  nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -0.02em; }
+  .brand-bits { display: grid; grid-template-columns: repeat(4, 7px); gap: 2px; }
+  .brand-bits i { width: 7px; height: 7px; background: var(--line); border-radius: 1px; }
+  .brand-bits i.on { background: var(--bit); }
+  .brand-logo { width: 36px; height: 36px; border-radius: 9px; display: block; }
+  .logo { width: 64px; height: 64px; border-radius: 14px; display: block; object-fit: contain; }
+  .foot-brand { display: inline-flex; align-items: center; gap: 10px; }
+  .foot-brand img { width: 24px; height: 24px; border-radius: 6px; }
+  .links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .links a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--muted); }
+  .links a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid var(--ink); transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary:hover { box-shadow: 4px 4px 0 var(--ink); }
+  .btn.ghost { background: transparent; color: var(--ink); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; padding: 56px 0 88px; }
+  .eyebrow { color: var(--accent); margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(42px, 6.4vw, 80px); font-weight: 800; }
+  .hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--bit) 62%); padding: 0 4px; margin: 0 -4px; color: var(--ink); }
+  .hero p.lede { font-size: 20px; color: var(--muted); max-width: 52ch; margin: 24px 0 32px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .byte { background: var(--card); border: 2px solid var(--ink); border-radius: 18px; padding: 20px; box-shadow: 8px 8px 0 var(--ink); }
+  .byte-head { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: 14px; }
+  .cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .cell { aspect-ratio: 1; border-radius: 10px; border: 2px dashed var(--line); display: flex; flex-direction: column; justify-content: space-between; padding: 10px; text-decoration: none; }
+  .cell.on { border: 2px solid var(--ink); background: var(--bit); color: var(--bit-ink); animation: light .5s ease backwards; animation-delay: calc(var(--i) * 90ms); transition: transform .15s ease; }
+  .cell.on:hover { transform: translateY(-4px) rotate(-2deg); }
+  .cell .n { font-family: var(--mono); font-size: 12px; opacity: .7; }
+  .cell .g { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3.4vw, 34px); line-height: 1; }
+  .cell.off .n { color: var(--muted); }
+  @keyframes light { from { background: var(--card); color: var(--muted); } }
+  .byte-foot { margin-top: 16px; color: var(--muted); font-size: 15px; }
+  .byte-foot b { color: var(--ink); font-family: var(--mono); font-weight: 500; }
+
+  /* sections */
+  section { padding: 80px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+  .sec-head h2 { font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; max-width: 16ch; }
+  .sec-head p { color: var(--muted); max-width: 42ch; margin: 0; }
+
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 2px solid var(--ink); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; grid-column: span 2; scroll-margin-top: 24px; }
+  .card.feature { grid-column: span 6; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 36px; }
+  .card.half { grid-column: span 3; }
+  .card:target { box-shadow: 6px 6px 0 var(--bit); }
+  .chip { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 14px; background: var(--bit); color: var(--bit-ink); border: 2px solid var(--ink); font-family: var(--display); font-weight: 800; font-size: 24px; }
+  .card h3 { font-size: 28px; font-weight: 700; }
+  .card.feature h3 { font-size: 40px; }
+  .card p { margin: 0; color: var(--muted); }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 99px; border: 1.5px solid var(--line); color: var(--muted); }
+  .tag.live { border-color: #1a9d57; color: #137a43; background: color-mix(in srgb, #1a9d57 12%, transparent); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag.live { color: #5fd59a; border-color: #2fb374; } }
+  .card .spacer { flex: 1; }
+  .card .go { font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; border-bottom: 2px solid var(--accent); width: fit-content; padding-bottom: 1px; }
+  .card .go:hover { color: var(--accent); }
+
+  /* small window illustration for Course Studio */
+  .win { border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: #1e1c1a; color: #e8e4dc; font-family: var(--mono); font-size: 13px; box-shadow: 6px 6px 0 var(--accent); }
+  .win-bar { display: flex; gap: 6px; padding: 10px 12px; background: #2a2825; }
+  .win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #4a4640; }
+  .win-body { display: grid; grid-template-columns: 150px 1fr; min-height: 190px; }
+  .win-side { border-right: 1px solid #3e3b36; padding: 12px; display: flex; flex-direction: column; gap: 8px; color: #b8b4ab; }
+  .win-side .act { color: #2fa7a3; }
+  .win-main { padding: 14px 16px; line-height: 1.7; }
+  .kw { color: #2fa7a3; } .st { color: #e3b96b; } .dim { color: #7a786f; }
+
+  /* book band */
+  .band { background: var(--band); color: var(--band-ink); }
+  .book-row { display: grid; grid-template-columns: 300px 1fr; gap: 72px; align-items: center; }
+  .book { aspect-ratio: 3/4; background: linear-gradient(180deg, #00468f, #7dd8d6); border-radius: 6px 14px 14px 6px; border: 2px solid var(--bit); position: relative; padding: 28px 24px 24px 38px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; box-shadow: 10px 10px 0 var(--bit); transform: rotate(-3deg); }
+  .book::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.35); }
+  .book .t { font-family: var(--display); font-weight: 800; font-size: 31px; line-height: 1.02; letter-spacing: -0.02em; }
+  .book .s { font-family: var(--mono); font-size: 12px; }
+  .book .py { font-family: var(--mono); font-size: 13px; opacity: .85; }
+  .band h2 { font-size: clamp(34px, 4.6vw, 56px); font-weight: 800; }
+  .band p { color: #b4bdd3; max-width: 52ch; margin: 20px 0 0; font-size: 19px; }
+  .editions { display: flex; gap: 12px; margin: 28px 0; flex-wrap: wrap; }
+  .editions span { font-family: var(--mono); font-size: 13px; padding: 6px 12px; border: 1.5px solid #3a4666; border-radius: 8px; color: #d5dcf0; }
+  .band .btn { background: var(--bit); color: var(--bit-ink); border-color: var(--bit); }
+  .band .btn:hover { box-shadow: 4px 4px 0 #fff; }
+  .band .btn.soon { background: transparent; color: var(--bit); border-style: dashed; cursor: default; }
+  .band .btn.soon:hover { transform: none; box-shadow: none; }
+  .band .eyebrow { color: var(--bit); }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; }
+  .about h2 { font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; }
+  .about .big { font-size: 22px; color: var(--ink); margin: 20px 0 0; max-width: 34ch; }
+  .svc { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .svc li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1.5px solid var(--line); }
+  .svc i { color: var(--accent); font-size: 22px; font-style: normal; font-family: var(--mono); font-weight: 500; padding-top: 2px; }
+  .svc h3 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .svc p { margin: 0; color: var(--muted); }
+
+  footer { border-top: 2px solid var(--ink); padding: 32px 0 48px; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  footer a { text-decoration: none; margin-left: 20px; }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .hero, .book-row, .about, .card.feature { grid-template-columns: 1fr; }
+    .hero { gap: 40px; padding-bottom: 56px; }
+    .card, .card.half { grid-column: span 6; }
+    .book-row { gap: 48px; }
+    .book { max-width: 260px; }
+    section { padding: 56px 0; }
+  }
+  @media (min-width: 901px) and (max-width: 1060px) { .card:not(.feature):not(.half) { grid-column: span 3; } }
+  @media (prefers-reduced-motion: reduce) { .cell.on { animation: none; } html { scroll-behavior: auto; } .btn, .cell.on { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="assets/byte-education.png" alt="">
+      Byte Education
+    </a>
+    <div class="links">
+      <a href="#products">Products</a>
+      <a href="#book">The book</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/EdwardRees">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <div class="eyebrow mono">EdTech for students and educators</div>
+      <h1>Software and books for people <em>learning to code.</em></h1>
+      <p class="lede">Byte Education is a rising EdTech group. We build the tools instructors plan with, the tools students study with, and the textbooks that teach through projects.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://course-studio.byteeducation.net/">Open Course Studio &rarr;</a>
+        <a class="btn ghost" href="#products">See all products</a>
+      </div>
+    </div>
+
+    <div class="byte" aria-label="Eight bits: four products and one book are on">
+      <div class="byte-head mono"><span>byte.education</span><span>0b11111000</span></div>
+      <div class="cells">
+        <a class="cell on" style="--i:0" href="#course-studio"><span class="n">bit 7</span><span class="g">CS</span></a>
+        <a class="cell on" style="--i:1" href="#coded-notes"><span class="n">bit 6</span><span class="g">CN</span></a>
+        <a class="cell on" style="--i:2" href="#reckon"><span class="n">bit 5</span><span class="g">Rk</span></a>
+        <a class="cell on" style="--i:3" href="#textbook-editor"><span class="n">bit 4</span><span class="g">TE</span></a>
+        <a class="cell on" style="--i:4" href="#book"><span class="n">bit 3</span><span class="g">Py</span></a>
+        <div class="cell off" aria-hidden="true"><span class="n">bit 2</span></div>
+        <div class="cell off" aria-hidden="true"><span class="n">bit 1</span></div>
+        <div class="cell off" aria-hidden="true"><span class="n">bit 0</span></div>
+      </div>
+      <div class="byte-foot">Five bits on: four tools and one book. <b>Three still to set.</b></div>
+    </div>
+  </header>
+</div>
+
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What you can use today</h2>
+      <p>Each product covers one part of teaching or learning programming. Start with whichever matches your role.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card feature" id="course-studio">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <img class="logo" src="assets/course-studio.svg" alt="Course Studio logo">
+          <div class="tags"><span class="tag live">Live</span><span class="tag">Web</span><span class="tag">Mac app</span><span class="tag">Open source</span></div>
+          <h3>Course Studio</h3>
+          <p>A curriculum planning tool for CS instructors. Plan weeks, map concepts and prerequisites, schedule on a calendar, edit code inline, build slides and export, all in one place.</p>
+          <a class="go" href="https://course-studio.byteeducation.net/">Open Course Studio &rarr;</a>
+        </div>
+        <div class="win" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i></div>
+          <div class="win-body">
+            <div class="win-side"><span class="dim">CS 101</span><span class="act">Week 1</span><span>Week 2</span><span>Week 3</span><span class="dim">Week 4</span></div>
+            <div class="win-main"><span class="dim"># Assignment 1</span><br><span class="kw">def</span> greet(name):<br>&nbsp;&nbsp;<span class="kw">return</span> <span class="st">f"Hello, {name}!"</span><br><br>print(greet(<span class="st">"World"</span>))</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card half" id="coded-notes">
+        <img class="logo" src="assets/coded-notes.svg" alt="Coded Notes logo">
+        <div class="tags"><span class="tag">Web</span><span class="tag">macOS + Windows</span></div>
+        <h3>Coded Notes</h3>
+        <p>A study tool for multilingual students. Write code, then explain it in your own words, line by line, in as many human languages as you like.</p>
+        <span class="spacer"></span>
+        <a class="go" href="https://github.com/EdwardRees/Coded-Notes">View on GitHub &rarr;</a>
+      </article>
+
+      <article class="card half" id="textbook-editor">
+        <img class="logo" src="assets/textbook-editor.png" alt="Textbook Editor logo">
+        <div class="tags"><span class="tag">Desktop</span><span class="tag">mdBook</span></div>
+        <h3>Textbook Editor</h3>
+        <p>An offline editor for writing mdBook textbooks, with separate student and instructor editions built from one project folder.</p>
+        <span class="spacer"></span>
+        <a class="go" href="https://github.com/EdwardRees/Textbook-editor">View on GitHub &rarr;</a>
+      </article>
+
+      <article class="card half" id="reckon">
+        <img class="logo" src="assets/reckon.png" alt="Reckon logo">
+        <div class="tags"><span class="tag">Games</span><span class="tag">Math</span></div>
+        <h3>Reckon</h3>
+        <p>Math games that make practice feel like play. <span class="mono">[placeholder copy: tell me what Reckon actually does]</span></p>
+        <span class="spacer"></span>
+        <a class="go" href="https://github.com/EdwardRees/Reckon-Math-Games">View on GitHub &rarr;</a>
+      </article>
+
+      <article class="card half" style="background:transparent;border-style:dashed;border-color:var(--line)" aria-label="More coming">
+        <span class="chip" aria-hidden="true" style="background:transparent;border-style:dashed;border-color:var(--line);color:var(--muted)">?</span>
+        <h3 style="color:var(--muted)">Next bit</h3>
+        <p>Three bits are still off. New tools for students and educators will land here.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="book">
+  <div class="wrap book-row">
+    <div class="book" role="img" aria-label="Book cover: Learning through Projects, Python">
+      <span class="s">BYTE EDUCATION</span>
+      <span class="t">Learning through Projects</span>
+      <span class="py">&gt;&gt;&gt; Python</span>
+    </div>
+    <div>
+      <div class="eyebrow mono">Textbook, coming soon</div>
+      <h2>Learn Python by building things.</h2>
+      <p>Learning through Projects: Python teaches the language through projects instead of isolated drills. It is written in mdBook, so it reads in the browser and works offline.</p>
+      <div class="editions"><span>Student edition</span><span>Instructor edition</span></div>
+      <span class="btn soon" role="status">Coming soon</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Who we are</h2>
+      <p class="big">A small group building products for the people on both sides of the classroom.</p>
+    </div>
+    <ul class="svc">
+      <li><i>01</i><div><h3>Curriculum design</h3><p>Help design courses and curriculums.</p></div></li>
+      <li><i>02</i><div><h3>App development for educational platforms</h3><p>Apps and tools for educational spaces, for students and educators alike.</p></div></li>
+      <li><i>03</i><div><h3>Web development</h3><p>Web-based tools for educational use, for students and educators alike.</p></div></li>
+      <li><i>04</i><div><h3>Textbook creation</h3><p>Textbooks that teach the core concepts of programming languages through projects.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-brand"><img src="assets/byte-education.png" alt="">&copy; 2026 Byte Education</span>
+    <span><a href="https://course-studio.byteeducation.net/">Course Studio</a><a href="https://github.com/EdwardRees">GitHub</a><a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
